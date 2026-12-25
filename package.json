@@ -12,6 +12,7 @@
     "bcrypt": "^5.0.1",
     "calendar-dates": "^2.6.0",
     "connect-mongo": "^3.0.0",
+    "cors": "^2.8.6",
     "express": "^4.17.2",
     "express-session": "^1.16.2",
     "mongoose": "^5.7.1",

@@ -1,5 +1,6 @@
 const express = require('express'),
     bodyParser = require('body-parser'),
+    cors = require('cors'),
     session = require('express-session'),
     MongoStore = require('connect-mongo')(session),
     mongoose = require('mongoose'),
@@ -39,6 +40,14 @@ app.use(session({
     mongooseConnection: db,
     ttl: 24 * 60 * 60, // = 24 hours, after that time - delete
   })
+}));
+
+// Allow requests from your specific frontend origin (DEPLOYA)
+app.use(cors({
+  origin: 'https://btspect.deploya.online', // Replace with your actual frontend URL (or '*' for public APIs)
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type'],
+  // credentials: true // Include only if sending cookies or Authorization headers
 }));
 
 // use favicon.ico
