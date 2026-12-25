@@ -47,6 +47,7 @@ app.use(cors({
   origin: 'https://btspect.deploya.online', // Replace with your actual frontend URL (or '*' for public APIs)
   methods: ['GET', 'POST'],
   allowedHeaders: ['Content-Type'],
+  exposedHeaders: ['Statusmessage'],
   // credentials: true // Include only if sending cookies or Authorization headers
 }));
 
